@@ -1,0 +1,29 @@
+[package]
+name = "aemeath"
+version = "0.1.0"
+description = "Aemeath - Desktop Pet"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "aemeath_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = ["protocol-asset", "macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-process = "2"
+tiny_http = "0.12"
+dirs = "5"
+ureq = { version = "2", features = ["json"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
